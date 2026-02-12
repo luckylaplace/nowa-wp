@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="frontend/src/assets/app-icon.png" alt="NovaWP" width="140" height="140">
+<img src="docs/images/logo.png" alt="NovaWP" width="140" height="140">
 
 # NovaWP
 
