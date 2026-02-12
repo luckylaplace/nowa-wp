@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Light Mode - Clean & Elegant */
+        --background: 220 20% 97%;
+        --foreground: 224 50% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 224 50% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 224 50% 10%;
+        --primary: 262 83% 58%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 14% 94%;
+        --secondary-foreground: 224 50% 10%;
+        --muted: 220 14% 94%;
+        --muted-foreground: 220 10% 46%;
+        --accent: 220 14% 94%;
+        --accent-foreground: 224 50% 10%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 220 13% 90%;
+        --input: 220 13% 90%;
+        --ring: 262 83% 58%;
+        --radius: 0.75rem;
+
+        /* Sidebar Specifics (Light) */
+        --sidebar-background: 0 0% 99%;
+        --sidebar-foreground: 224 50% 10%;
+        --sidebar-primary: 262 83% 58%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 220 14% 95%;
+        --sidebar-accent-foreground: 224 50% 10%;
+        --sidebar-border: 220 13% 91%;
+        --sidebar-ring: 262 83% 58%;
+
+        /* Gradients */
+        --site-card-gradient: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+    }
+
+    .dark {
+        /* Dark Mode - Deep & Immersive */
+        --background: 230 15% 5%;
+        --foreground: 210 20% 96%;
+        --card: 230 12% 8%;
+        --card-foreground: 210 20% 96%;
+        --popover: 230 15% 7%;
+        --popover-foreground: 210 20% 96%;
+        --primary: 262 83% 58%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 230 10% 14%;
+        --secondary-foreground: 210 20% 96%;
+        --muted: 230 10% 14%;
+        --muted-foreground: 225 8% 55%;
+        --accent: 230 10% 14%;
+        --accent-foreground: 210 20% 96%;
+        --destructive: 0 63% 31%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 230 8% 15%;
+        --input: 230 8% 15%;
+        --ring: 262 83% 58%;
+
+        /* Sidebar Specifics (Dark) */
+        --sidebar-background: 230 12% 7%;
+        --sidebar-foreground: 210 20% 96%;
+        --sidebar-primary: 262 83% 58%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 230 10% 14%;
+        --sidebar-accent-foreground: 210 20% 96%;
+        --sidebar-border: 230 8% 14%;
+        --sidebar-ring: 262 83% 58%;
+
+        /* Gradients */
+        --site-card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.15);
+    border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.25);
+}
+
+/* Premium Focus States */
+*:focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.5);
+    outline-offset: 2px;
+}
+
+/* Smooth Transitions */
+button,
+a,
+input,
+select,
+textarea {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glass Effect for Cards */
+.glass {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid hsl(var(--border) / 0.4);
+}
+
+/* Glass Card Variant */
+.glass-card {
+    background: hsl(var(--card) / 0.5);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsl(var(--border) / 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    background: hsl(var(--card) / 0.6);
+    border-color: hsl(var(--primary) / 0.2);
+    box-shadow: 0 8px 32px -8px hsl(var(--primary) / 0.1);
+}
+
+/* Animated Background Gradient */
+@keyframes gradient-shift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.animated-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+}
+
+/* Subtle shimmer for loading states */
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.05), transparent);
+    animation: shimmer 2s infinite;
+}
+
+/* Pulse glow for active indicators */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
+    }
+}
+
+.pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Custom scroll area */
+.custom-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.15) transparent;
+}

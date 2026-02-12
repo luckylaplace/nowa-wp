@@ -1,0 +1,47 @@
+# ========== Build Output ==========
+build/bin/
+frontend/dist/
+
+# ========== Dependencies ==========
+node_modules/
+frontend/node_modules/
+
+# ========== IDE ==========
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# ========== Binaries ==========
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# ========== Temp / Runtime ==========
+temp/
+*.log
+*.pid
+
+# ========== OS Generated ==========
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ========== Package Manager ==========
+frontend/package.json.md5
+
+# ========== Wails Development ==========
+screenshot/
+
+# ========== Agent / AI ==========
+.gemini/
+.agent/
